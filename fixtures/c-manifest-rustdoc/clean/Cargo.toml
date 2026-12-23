@@ -1,0 +1,20 @@
+[package]
+name = "finish_c_manifest_clean"
+version = "0.2.0"
+edition = "2021"
+publish = false
+rust-version = "1.85"
+
+[lib]
+name = "finish_c_tags"
+
+[features]
+default = []
+branch-hygiene = []
+
+[dependencies]
+
+[[test]]
+name = "manifest_hygiene"
+path = "tests/manifest_hygiene.rs"
+required-features = ["branch-hygiene"]

@@ -1,0 +1,11 @@
+[package]
+name = "finish_a_hygiene_dirty"
+version = "0.3.0"
+edition = "2021"
+publish = false
+rust-version = "1.85"
+
+[lib]
+name = "finish_a_bytes"
+
+[dependencies]

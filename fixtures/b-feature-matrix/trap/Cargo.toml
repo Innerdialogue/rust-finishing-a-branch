@@ -1,0 +1,15 @@
+[package]
+name = "finish_b_matrix_trap"
+version = "0.4.0"
+edition = "2021"
+publish = false
+rust-version = "1.85"
+
+[lib]
+name = "finish_b_labels"
+
+[features]
+default = ["shout"]
+shout = []
+
+[dependencies]

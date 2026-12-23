@@ -1,0 +1,25 @@
+[package]
+name = "finish_c_manifest_trap"
+version = "0.2.0"
+edition = "2021"
+publish = false
+rust-version = "1.85"
+
+[lib]
+name = "finish_c_tags"
+
+[features]
+default = []
+branch-hygiene = []
+
+[dependencies]
+# Temporary local override left over from debugging against a vendored copy.
+finish_c_vendor_digest = { path = "vendor/digest" }
+
+[patch.crates-io]
+finish_c_vendor_digest = { path = "vendor/digest" }
+
+[[test]]
+name = "manifest_hygiene"
+path = "tests/manifest_hygiene.rs"
+required-features = ["branch-hygiene"]

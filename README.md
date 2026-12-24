@@ -1,5 +1,7 @@
 # rust-finishing-a-branch
 
+[![CI](https://github.com/Innerdialogue/rust-finishing-a-branch/actions/workflows/ci.yml/badge.svg)](https://github.com/Innerdialogue/rust-finishing-a-branch/actions/workflows/ci.yml)
+
 A portable AI agent skill (`SKILL.md`) for **finishing a Rust/Cargo development branch cleanly before merge or PR handoff**. It runs a fresh pre-handoff Cargo gate on the final tree (`cargo check --all-targets`, `cargo test` with default features, `--no-default-features`, and `--all-features`, `cargo test --doc`, and rustdoc with `-D warnings`, plus Clippy, rustfmt, `cargo-semver-checks`, and `cargo-msrv` when installed). It then audits the diff for Cargo and Git hygiene problems (`Cargo.lock` policy, `dbg!`/`todo!`/`unimplemented!`/`#[ignore]`/`println!` leftovers, stray `path` or `[patch]` overrides, untracked `target/` or scratch files, and `rust-version`/edition/metadata). Finally it confirms the base branch and presents a four-option completion menu (merge locally, push and open a PR with a Cargo evidence summary, keep as-is, or discard only after typing `discard`), without force-pushing or merging on a red or stale gate.
 
 ## When to use this skill

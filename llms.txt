@@ -1,0 +1,26 @@
+# rust-finishing-a-branch
+
+> Portable AI agent skill for finishing a Rust/Cargo development branch cleanly before merge or PR handoff, with a fresh pre-handoff Cargo gate, a Cargo and Git diff hygiene audit, and a completion menu.
+
+Repository: https://github.com/Innerdialogue/rust-finishing-a-branch
+
+All links below are relative to the repository root, so this index works offline, in forks, and on GitHub.
+
+## Primary Skill
+
+- [SKILL.md](SKILL.md): Core workflow: run the pre-handoff Cargo gate, audit Cargo and Git diff hygiene, detect the environment and base branch, present the four completion options, execute the chosen option, and clean up safely, plus stop triggers and reporting.
+
+## References
+
+- [pre-handoff-cargo-gate.md](references/pre-handoff-cargo-gate.md): Required and optional gate commands, what each one catches, freshness and staleness rules, and the Cargo evidence summary template.
+- [diff-hygiene.md](references/diff-hygiene.md): `Cargo.lock` policy by project kind, debug and placeholder leftovers, local dependency overrides, untracked build and scratch files, and manifest metadata.
+- [completion-options.md](references/completion-options.md): The completion menu, the steps for each option (local merge with a re-run gate, push and PR, keep as-is, typed-confirmation discard), cleanup rules, and common Rust-specific mistakes.
+
+## Verification & Metadata
+
+- [README.md](README.md): Usage, install steps, prerequisites, fixture commands, CI, tested hosts, attribution, and licence.
+- [fixtures/verify.sh](fixtures/verify.sh): Verification runner for the three pre-handoff fixture pairs, including parity, expected-fail checks, Clippy, and rustfmt checks.
+- [fixtures/README.md](fixtures/README.md): Individual fixture crates and the scenario each one illustrates.
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): Read-only CI (`contents: read`) validating `SKILL.md` frontmatter and running `fixtures/verify.sh`.
+- [AGENTS.md](AGENTS.md): Instructions for coding agents editing this repository.
+- [LICENSE](LICENSE): MIT licence.

@@ -7,6 +7,10 @@ fn label_trims_whitespace() {
 
 #[test]
 fn display_label_follows_feature() {
-    let expected = if cfg!(feature = "shout") { "ADA" } else { "ada" };
+    let expected = if cfg!(feature = "shout") {
+        "ADA"
+    } else {
+        "ada"
+    };
     assert_eq!(display_label("  ada "), expected);
 }

@@ -223,6 +223,9 @@ run_gate c-manifest-rustdoc/clean "C clean: cargo test --features branch-hygiene
   'test manifest_has_no_local_path_or_patch_overrides ... ok' -- cargo test --features branch-hygiene
 run_gate c-manifest-rustdoc/clean "C clean: RUSTDOCFLAGS=-D warnings cargo doc --no-deps" pass -- \
   env RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
+# Cargo 1.100 warns `unused dependency` for the leftover vendored path dependency; that
+# warning is part of the trap, so it is allowed here (1.85 prints no such warning).
+allow_warnings=1
 run_gate c-manifest-rustdoc/trap "C trap: cargo test (default features pass: the trap)" pass \
   'test counts_each_tag_separately ... ok' -- cargo test
 allow_warnings=1
